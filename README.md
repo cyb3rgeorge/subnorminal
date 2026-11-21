@@ -90,7 +90,7 @@ Music: Kevin MacLeod \
 Sound: SpaceX \
 Video: SpaceX 
 
-<a href="https://github.com/cyb3rgeorge/subnorminal">Subnorminal</a> (c) 2026 by <a href="https://github.com/cyb3rgeorge">cyb3rgeorge</a> is licensed under the MIT License
+<a href="https://github.com/cyb3rgeorge/subnorminal">Subnorminal</a> (c) 2026 by <a href="https://github.com/cyb3rgeorge">cyb3rgeorge</a> is licensed under the GNU General Public License v3.0
 
 The art for <a href="https://github.com/cyb3rgeorge/subnorminal">Subnorminal</a> (c) 2026 by <a href="https://github.com/cyb3rgeorge">cyb3rgeorge</a> and <a href="https://github.com/limeethasaias">Limeetha Sai</a> is licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>
 
