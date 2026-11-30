@@ -1,7 +1,5 @@
 extends RigidBody2D
 
-class_name Starship
-
 # Signals
 signal propTelemetry
 signal throttleTelemetry
@@ -83,6 +81,9 @@ var _lastEngines: int = 0
 # Initialization
 
 func _ready() -> void:
+	Global.practice = false
+	#print(enableRandomFailures)
+	
 	gravity_scale = GRAVITATIONAL_ACCELERATION / (980.0 * METERS_PER_PIXEL)
 	
 	throttle = 0.0

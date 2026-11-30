@@ -1,7 +1,5 @@
 extends RigidBody2D
 
-class_name Starship
-
 # Signals
 signal propTelemetry
 signal throttleTelemetry
@@ -83,6 +81,9 @@ var _lastEngines: int = 0
 # Initialization
 
 func _ready() -> void:
+	Global.practice = true
+	#print(enableRandomFailures)
+	
 	gravity_scale = GRAVITATIONAL_ACCELERATION / (980.0 * METERS_PER_PIXEL)
 	
 	throttle = 0.0
@@ -271,9 +272,9 @@ func _on_failure_timer_timeout() -> void:
 	
 	var failureNumber = randomNumberGenerator.randf_range(0.0, 42.0)
 	
-	#print(Global.subnorminals)
-	#print(failureThreshold)
-	#print(failureNumber)
+	print(Global.subnorminals)
+	print(failureThreshold)
+	print(failureNumber)
 	
 	if failureNumber > failureThreshold:
 		_finish(false, "Rapid Unscheduled Disassembly (RUD)\nRUDs are more likely to occur when Starship has failed \nonly a few times. As the number of subnorminal attempts increase, \nthe probability of RUDs decrease.")
@@ -314,11 +315,11 @@ func _finish(succeeded: bool, anomaly: String = "Unknown") -> void:
 	set_deferred("freeze", true)
 	
 	if succeeded:
-		#Global.norminals += 1
+		Global.practicedNorminals += 1
 		WinEndTimer.start()
 		#print("Success")
 	else:
-		#Global.subnorminals += 1
+		Global.practicedSubnorminals += 1
 		EndTimer.start()
 		Global.anomaly = anomaly
 		#print(anomaly)

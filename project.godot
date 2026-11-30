@@ -29,6 +29,10 @@ window/stretch/mode="canvas_items"
 
 version_control/autoload_on_startup=true
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
+
 [global_group]
 
 hls=""

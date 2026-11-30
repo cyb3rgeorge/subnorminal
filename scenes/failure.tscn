@@ -8,15 +8,25 @@
 script/source = "extends Node2D
 
 func _ready():
-	$Control/Anomaly.text = (
-		\"Anomaly: \" + str(Global.anomaly) +
-		\"\\nNorminals: \" + str(Global.norminals) +
-		\"\\nSubnorminals: \" + str(Global.subnorminals)
-	)
+	if Global.practice:
+		$Control/Anomaly.text = (
+			\"Anomaly: \" + str(Global.anomaly) +
+			\"\\nPracticed Norminals: \" + str(Global.practicedNorminals) +
+			\"\\nPracticed Subnorminals: \" + str(Global.practicedSubnorminals)
+		)
+	else:
+		$Control/Anomaly.text = (
+			\"Anomaly: \" + str(Global.anomaly) +
+			\"\\nNorminals: \" + str(Global.norminals) +
+			\"\\nSubnorminals: \" + str(Global.subnorminals)
+		)
 
 
 func _on_restart_pressed() -> void:
-	get_tree().change_scene_to_file(Global.SIMULATOR)
+	if Global.practice:
+		get_tree().change_scene_to_file(Global.PRACTICE)
+	else:
+		get_tree().change_scene_to_file(Global.SIMULATOR)
 
 func _on_menu_pressed() -> void:
 	get_tree().change_scene_to_file(Global.MENU)

@@ -1,6 +1,6 @@
 extends ProgressBar
 
-@export var starship: Starship
+@export var starship: RigidBody2D
 
 func _ready():
 	starship.throttleTelemetry.connect(update)

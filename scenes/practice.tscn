@@ -66,13 +66,13 @@ scale = Vector2(11.387823, -2.9790745)
 texture = ExtResource("1_lsr33")
 
 [node name="Starship" type="RigidBody2D" parent="." unique_id=1724685367]
-position = Vector2(-3990, -10558)
+position = Vector2(264, -4831)
 rotation = 3.1415927
 mass = 150000.0
 inertia = 1000.0
 can_sleep = false
 freeze_mode = 1
-linear_velocity = Vector2(300, 300)
+linear_velocity = Vector2(0, 300)
 script = ExtResource("2_lsr33")
 
 [node name="EnginePlume1" type="Sprite2D" parent="Starship" unique_id=192035588]
