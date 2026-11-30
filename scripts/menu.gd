@@ -5,7 +5,7 @@ var audioPlaying: bool = false
 func _ready():
 	Global.anomaly = "Unknown"
 	$Control/Counter.text = ("Norminals: " + str(Global.norminals) + "\nSubnorminals: " +str(Global.subnorminals))
-	$Control/CounterPractice.text = ("Practiced Norminals: " + str(Global.practicedNorminals) + "\nPracticed Subnorminals: " +str(Global.practicedSubnorminals))
+	$Control/CounterPractice.text = ("Practice Norminals: " + str(Global.practiceNorminals) + "\nPractice Subnorminals: " +str(Global.practiceSubnorminals))
 	
 	if Global.audio:
 		$Control/Mute.text = "Mute All Audio"

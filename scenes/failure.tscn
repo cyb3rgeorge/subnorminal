@@ -11,8 +11,8 @@ func _ready():
 	if Global.practice:
 		$Control/Anomaly.text = (
 			\"Anomaly: \" + str(Global.anomaly) +
-			\"\\nPracticed Norminals: \" + str(Global.practicedNorminals) +
-			\"\\nPracticed Subnorminals: \" + str(Global.practicedSubnorminals)
+			\"\\nPractice Norminals: \" + str(Global.practiceNorminals) +
+			\"\\nPractice Subnorminals: \" + str(Global.practiceSubnorminals)
 		)
 	else:
 		$Control/Anomaly.text = (

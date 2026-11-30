@@ -54,10 +54,10 @@ Subnorminals: 0"
 layout_mode = 0
 offset_left = 143.84346
 offset_top = 667.96027
-offset_right = 400.16315
+offset_right = 513.368
 offset_bottom = 732.14056
 theme_override_font_sizes/font_size = 32
-text = "Initiate Mission"
+text = "Initiate Practice Mission"
 
 [node name="CounterPractice" type="Label" parent="Control" unique_id=722425208]
 layout_mode = 0
@@ -68,8 +68,8 @@ offset_bottom = 675.9832
 theme_override_colors/font_color = Color(0.7921569, 0.7921569, 0.7921569, 1)
 theme_override_constants/line_spacing = -10
 theme_override_font_sizes/font_size = 32
-text = "Practiced Norminals: 0
-Practiced Subnorminals: 0"
+text = "Practice Norminals: 0
+Practice Subnorminals: 0"
 
 [node name="Title" type="Label" parent="Control" unique_id=49176561]
 layout_mode = 0
