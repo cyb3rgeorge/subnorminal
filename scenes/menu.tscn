@@ -16,9 +16,9 @@ rotation = -0.0032296565
 script = ExtResource("1_i6lef")
 
 [node name="Sky" type="Sprite2D" parent="." unique_id=940572232]
-position = Vector2(1606.7239, 395.1114)
+position = Vector2(957.4056, 395.11133)
 rotation = 3.1415927
-scale = Vector2(0.99819165, -0.2278176)
+scale = Vector2(0.6134104, -0.2278176)
 texture = ExtResource("2_70i5f")
 
 [node name="Control" type="Control" parent="." unique_id=327519560]
