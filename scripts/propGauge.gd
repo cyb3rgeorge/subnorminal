@@ -1,6 +1,6 @@
 extends ProgressBar
 
-@export var starship: Starship
+@export var starship: RigidBody2D
 
 func _ready():
 	starship.propTelemetry.connect(update)
@@ -8,3 +8,4 @@ func _ready():
 	
 func update():
 	value = starship.prop
+	
