@@ -13,8 +13,11 @@ signal throttleTelemetry
 
 # Failures
 @export var enableRandomFailures: bool = true
-const FAILURE_STAGES := [2, 4, 6, 8, 10]
-var failureThreshold := 27.0
+const FAILURE_STAGES := [2, 4, 6, 8, 10, 12, 14, 16]
+var failureThreshold := 18.0
+var failureNumber: float = 0
+var firstBurn: bool = true
+var previousBurning: bool = false
 
 # CONSTANTS
 const GRAVITATIONAL_ACCELERATION: float = 9.80665 # / m s^-2
@@ -55,8 +58,6 @@ var _wasBurning: bool = false
 var _lastEngines: int = 0
 
 # Timers
-@onready var FailureStartTimer : Timer = $"../FailureStartTimer"
-@onready var FailureTimer : Timer = $"../FailureTimer"
 @onready var EndTimer : Timer = $"../EndTimer"
 @onready var WinEndTimer : Timer = $"../WinEndTimer"
 
@@ -94,9 +95,17 @@ func _ready() -> void:
 	
 	_update_engine_indicators()
 	
-	if enableRandomFailures:
-		FailureStartTimer.start()
-		
+	for stage in FAILURE_STAGES:
+		if Global.subnorminals >= stage:
+			failureThreshold += 3.0
+		else:
+			break
+	
+	failureNumber = randomNumberGenerator.randf_range(0.0, 42.0)
+	
+	#print(Global.subnorminals)
+	#print(failureThreshold)
+	#print(failureNumber)
 
 
 # Input
@@ -131,12 +140,26 @@ func get_input(delta : float) -> void:
 
 
 func _physics_process (delta):
+	if _finished:
+		return
+	
 	get_input(delta)
 	
-	# Propulsion
+	# Propulsion State
 	var enginePower := engines * throttle/100
 	var burning := enginePower > 0 and prop > 0
 	
+	if previousBurning and not burning:
+		firstBurn = false
+		
+	previousBurning = burning
+	
+	# Anomalies
+	if enableRandomFailures and firstBurn and burning:
+		if failureNumber > failureThreshold and throttle >50:
+			_finish(false, "Rapid Unscheduled Disassembly (RUD)")
+	
+	# Propulsion
 	thrust = Vector2.ZERO
 	
 	if burning:
@@ -202,6 +225,7 @@ func _physics_process (delta):
 	if _telemetryElapsed >= TELEMETRY_INTERVAL:
 		_telemetryElapsed = 0.0
 		_update_telemetry(altitude_m, targetOffset_m, velocity_mps, dragForce, netForce, airDensity, mass)
+		
 
 
 # Update Engine Indicators
@@ -255,29 +279,6 @@ func _update_telemetry(altitude_m: float, targetOffset_m: float, velocity_mps: V
 	)
 	
 	#print(TelemetryReadOuts.text, "\n//////////")
-	
-	
-# Anomalies
-
-func _on_failure_start_timer_timeout() -> void:
-	FailureTimer.start()
-
-func _on_failure_timer_timeout() -> void:
-	for stage in FAILURE_STAGES:
-		if Global.subnorminals >= stage:
-			failureThreshold += 3.0
-			
-		else:
-			break
-	
-	var failureNumber = randomNumberGenerator.randf_range(0.0, 42.0)
-	
-	#print(Global.subnorminals)
-	#print(failureThreshold)
-	#print(failureNumber)
-	
-	if failureNumber > failureThreshold:
-		_finish(false, "Rapid Unscheduled Disassembly (RUD)\nRUDs are more likely to occur when Starship has failed \nonly a few times. As the number of subnorminal attempts increase, \nthe probability of RUDs decrease.")
 	
 	
 # Collision Detection

@@ -229,12 +229,6 @@ texture = ExtResource("14_aw5yt")
 
 [node name="EndTimer" type="Timer" parent="." unique_id=86791372]
 
-[node name="FailureStartTimer" type="Timer" parent="." unique_id=1928394822]
-wait_time = 5.0
-
-[node name="FailureTimer" type="Timer" parent="." unique_id=2068234445]
-wait_time = 5.0
-
 [node name="TowerArea" type="Area2D" parent="." unique_id=1781511207]
 
 [node name="Tower" type="Sprite2D" parent="TowerArea" unique_id=1800599003]
@@ -297,8 +291,6 @@ mix_target = 2
 
 [connection signal="timeout" from="WinEndTimer" to="Starship" method="_on_win_end_timer_timeout"]
 [connection signal="timeout" from="EndTimer" to="Starship" method="_on_end_timer_timeout"]
-[connection signal="timeout" from="FailureStartTimer" to="Starship" method="_on_failure_start_timer_timeout"]
-[connection signal="timeout" from="FailureTimer" to="Starship" method="_on_failure_timer_timeout"]
 [connection signal="body_entered" from="TowerArea" to="Starship" method="_on_tower_area_body_entered"]
 [connection signal="area_entered" from="ChopsticksArea" to="Starship" method="_on_chopsticks_area_area_entered"]
 [connection signal="body_entered" from="Bounds" to="Starship" method="_on_bounds_body_entered"]
