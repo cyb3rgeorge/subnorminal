@@ -24,7 +24,8 @@ Get caught by Mechazilla (the launch tower)'s chopstick arms with a speed no mor
 
 ### Notes
 1. Rapid unscheduled disassemblies (RUDs) initially occur with the random probability of 64% per 5 seconds. When the number of subnorminal attempts increase, the probability of a RUD decreases, dropping to 0% at 10 subnorminal attempts.
-2. The flaps on Starship does _not_ contribute to its hitbox.
+2. In practice missions, RUDs are disabled, there is no initial horizontal velocity, and the initial altitude is lower.
+3. The flaps on Starship does _not_ contribute to its hitbox.
 
 ### Common Mistake
 To produce thrust,
