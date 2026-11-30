@@ -3,7 +3,9 @@ Inspired by the journey of humanity to earn our place among the stars, we start 
 
 With realistic physics!
 
-Find us on itch.io! https://cyb3rgeorge.itch.io/subnorminal
+Play on itch.io! https://cyb3rgeorge.itch.io/subnorminal
+
+![Subnorminal Promo Art featuring Starship maneuvering into the chopsticks](mediaKit/promoArt/subnorminalBanner1920-1080.png)
 
 ## Features & Mechanics
 1. Propulsion system
@@ -22,7 +24,8 @@ Get caught by Mechazilla (the launch tower)'s chopstick arms with a speed no mor
 
 ### Notes
 1. Rapid unscheduled disassemblies (RUDs) initially occur with the random probability of 64% per 5 seconds. When the number of subnorminal attempts increase, the probability of a RUD decreases, dropping to 0% at 10 subnorminal attempts.
-2. The flaps on Starship does _not_ contribute to its hitbox.
+2. In practice missions, RUDs are disabled, there is no initial horizontal velocity, and the initial altitude is lower.
+3. The flaps on Starship does _not_ contribute to its hitbox.
 
 ### Common Mistake
 To produce thrust,
@@ -74,6 +77,12 @@ If all three conditions are _not_ met, no thrust will be produced.
 | A | Pitch up |
 | D| Pitch down |
 
+![Screenshot of Starship in free fall](mediaKit/screenshots/freeFall.png)
+
+![Screenshot of Starship being caught by the chopsticks](mediaKit/screenshots/inChopsticks.png)
+
+![Screenshot of the end screen after a RUD](mediaKit/screenshots/endScreen.png)
+
 ## Attribution & Licenses
 Credits to George's 48 hours of sleep deprivation (and further locking in after the hackathon). \
 Assisted by Limeetha Sai, Isaac, and the Haven Penang team.
@@ -82,7 +91,7 @@ Music: Kevin MacLeod \
 Sound: SpaceX \
 Video: SpaceX 
 
-<a href="https://github.com/cyb3rgeorge/subnorminal">Subnorminal</a> (c) 2026 by <a href="https://github.com/cyb3rgeorge">cyb3rgeorge</a> is licensed under the MIT License
+<a href="https://github.com/cyb3rgeorge/subnorminal">Subnorminal</a> (c) 2026 by <a href="https://github.com/cyb3rgeorge">cyb3rgeorge</a> is licensed under the GNU General Public License v3.0
 
 The art for <a href="https://github.com/cyb3rgeorge/subnorminal">Subnorminal</a> (c) 2026 by <a href="https://github.com/cyb3rgeorge">cyb3rgeorge</a> and <a href="https://github.com/limeethasaias">Limeetha Sai</a> is licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>
 
