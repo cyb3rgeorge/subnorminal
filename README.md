@@ -23,7 +23,7 @@ Apply your knowledge of physics and Starship to win!
 Get caught by Mechazilla (the launch tower)'s chopstick arms with a speed no more than 10 m/s. Catch pins on Starship are slightly under the forward flaps, and the damping rails on Mechazilla are on top of the far end of the chopsticks, just like in real life!
 
 ### Notes
-1. Rapid unscheduled disassemblies (RUDs) initially occur with the random probability of 64% per 5 seconds. When the number of subnorminal attempts increase, the probability of a RUD decreases, dropping to 0% at 10 subnorminal attempts.
+1. Rapid unscheduled disassemblies (RUDs) may occur if the throttle is more than 50% when the engines are ignited for the first time, causing an engine failure (like in real life!). When the number of subnorminals increase, the chances of RUDs occurring decreases, resembling technological advancements from failures in real life.
 2. In practice missions, RUDs are disabled, there is no initial horizontal velocity, and the initial altitude is lower.
 3. The flaps on Starship does _not_ contribute to its hitbox.
 
