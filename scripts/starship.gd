@@ -149,15 +149,15 @@ func _physics_process (delta):
 	var enginePower := engines * throttle/100
 	var burning := enginePower > 0 and prop > 0
 	
-	if previousBurning and not burning:
+	if firstBurn and not previousBurning and burning:
 		firstBurn = false
+		if enableRandomFailures:
+			if failureNumber > failureThreshold and throttle >50:
+				_finish(false, "Rapid Unscheduled Disassembly (RUD)")
+				return
 		
 	previousBurning = burning
 	
-	# Anomalies
-	if enableRandomFailures and firstBurn and burning:
-		if failureNumber > failureThreshold and throttle >50:
-			_finish(false, "Rapid Unscheduled Disassembly (RUD)")
 	
 	# Propulsion
 	thrust = Vector2.ZERO
