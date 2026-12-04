@@ -36,8 +36,8 @@ func _on_menu_pressed() -> void:
 script = SubResource("GDScript_5wfv7")
 
 [node name="EbebebGray" type="Sprite2D" parent="." unique_id=651216265]
-position = Vector2(972.50006, 515.00006)
-scale = Vector2(250.62502, 140.49995)
+position = Vector2(972.50006, 547.0001)
+scale = Vector2(250.62502, 148.49997)
 texture = ExtResource("1_orauc")
 
 [node name="Control" type="Control" parent="." unique_id=89339926]
