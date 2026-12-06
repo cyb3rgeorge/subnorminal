@@ -25,7 +25,7 @@ Get caught by Mechazilla (the launch tower)'s chopstick arms with a speed no mor
 ### Notes
 1. Rapid unscheduled disassemblies (RUDs) may occur if the throttle is more than 50% when the engines are ignited for the first time, causing an engine failure (like in real life!). When the number of subnorminals increase, the chances of RUDs occurring decreases, resembling technological advancements from failures in real life.
 2. In practice missions, RUDs are disabled, there is no initial horizontal velocity, and the initial altitude is lower.
-3. The flaps on Starship does _not_ contribute to its hitbox.
+3. The flaps on Starship do _not_ contribute to its hitbox.
 
 ### Common Mistake
 To produce thrust,
